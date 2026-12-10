@@ -128,6 +128,43 @@ function inspiro_display_theme_page() {
 
                                     <div class="theme-info-wrap">
 
+                                        <?php
+                                        // WPZOOM AI Connect: the shared AI card (mark, prompts as chat messages, one-click install or "Open AI Connect").
+                                        // Only where it can run (WordPress 6.9+, the Abilities API).
+                                        if ( class_exists( 'WPZOOM_AI_Connect_Installer' ) && 'unsupported' !== WPZOOM_AI_Connect_Installer::state() ) {
+                                            echo '<style>.theme-info-wrap > .wpzoom-aic-card{max-width:none;margin:0 0 32px}</style>';
+                                            WPZOOM_AI_Connect_Installer::card(
+                                                array(
+                                                    'source'  => 'inspiro-blocks-theme-dashboard',
+                                                    'title'   => __( 'Edit your site with AI', 'inspiro-blocks' ),
+                                                    'text'    => __( 'Connect Claude or ChatGPT to your site with the free WPZOOM AI Connect plugin, then just ask. It asks before it changes anything.', 'inspiro-blocks' ),
+                                                    'prompts' => array(
+                                                        __( 'Switch my site to a darker color palette.', 'inspiro-blocks' ),
+                                                        __( 'Fill the homepage patterns with copy for my bakery.', 'inspiro-blocks' ),
+                                                        __( 'Add a team section to my About page.', 'inspiro-blocks' ),
+                                                    ),
+                                                    'labels'  => array(
+                                                        'install'           => __( 'Install AI Connect', 'inspiro-blocks' ),
+                                                        'activate'          => __( 'Activate AI Connect', 'inspiro-blocks' ),
+                                                        'open'              => __( 'Open AI Connect', 'inspiro-blocks' ),
+                                                        'installing'        => __( 'Installing AI Connect…', 'inspiro-blocks' ),
+                                                        'activating'        => __( 'Activating…', 'inspiro-blocks' ),
+                                                        'done'              => __( 'Done. Opening AI Connect…', 'inspiro-blocks' ),
+                                                        'failed'            => __( 'That did not work:', 'inspiro-blocks' ),
+                                                        'fallback'          => __( 'Install it from WordPress instead', 'inspiro-blocks' ),
+                                                        'error_unsupported' => __( 'WPZOOM AI Connect needs WordPress 6.9 or newer.', 'inspiro-blocks' ),
+                                                        'error_install'     => __( 'You are not allowed to install plugins on this site.', 'inspiro-blocks' ),
+                                                        'error_activate'    => __( 'You are not allowed to activate plugins on this site.', 'inspiro-blocks' ),
+                                                        'error_files'       => __( 'WordPress could not write the plugin files here.', 'inspiro-blocks' ),
+                                                        'works_with'        => __( 'Works with', 'inspiro-blocks' ),
+                                                        'learn_more'        => __( 'Learn more about AI Connect', 'inspiro-blocks' ),
+                                                        'unsupported'       => __( 'AI features need WordPress 6.9 or newer.', 'inspiro-blocks' ),
+                                                    ),
+                                                )
+                                            );
+                                        }
+                                        ?>
+
                                         <h3 class="wpz-onboard_content-main-title"><?php esc_html_e( 'Customize & Configure', 'inspiro-blocks' ); ?></h3>
 
                                             <div class="wpz-grid-wrap">

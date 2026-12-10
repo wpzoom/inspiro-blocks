@@ -399,6 +399,11 @@ function inspiro_blocks_get_fonts_url( $all = false ) {
  */
 require_once get_template_directory() . '/inc/class-tgm-plugin-activation.php';
 
+/**
+ * WPZOOM AI Connect installer: one-click install of the recommended AI Connect plugin from the theme dashboard.
+ */
+require_once INSPIRO_THEME_DIR . 'inc/classes/class-wpzoom-ai-connect-installer.php';
+
 add_action( 'tgmpa_register', 'inspiro_blocks_register_required_plugins' );
 
 
@@ -438,6 +443,18 @@ function inspiro_blocks_register_required_plugins() {
 
     );
 
+    // WPZOOM AI Connect, first. It needs the Abilities API (WordPress 6.9+), so it is only recommended where it can run.
+    if ( function_exists( 'wp_register_ability' ) ) {
+        array_unshift(
+            $plugins,
+            array(
+                'name'     => 'WPZOOM AI Connect',
+                'slug'     => 'wpzoom-ai-connect',
+                'required' => false,
+            )
+        );
+    }
+
     /*
      * Array of configuration settings. Amend each line as needed.
      *
@@ -461,3 +478,22 @@ function inspiro_blocks_register_required_plugins() {
 
     tgmpa( $plugins, $config );
 }
+
+/**
+ * Lists WPZOOM AI Connect first on the Install Plugins page. TGMPA sorts the table by type and name, so the position in
+ * the list above has no effect there.
+ *
+ * @param array $items Table rows, already sorted by TGMPA.
+ * @return array
+ */
+function inspiro_blocks_tgmpa_ai_connect_first( $items ) {
+    foreach ( $items as $i => $item ) {
+        if ( isset( $item['slug'] ) && 'wpzoom-ai-connect' === $item['slug'] ) {
+            unset( $items[ $i ] );
+            array_unshift( $items, $item );
+            break;
+        }
+    }
+    return $items;
+}
+add_filter( 'tgmpa_table_data_items', 'inspiro_blocks_tgmpa_ai_connect_first', 20 );
